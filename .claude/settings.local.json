@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/yinbo/AI_Project/AI_script_game -type f -name \"*.md\" 2>/dev/null | head -20)",
+      "Bash(sleep 3 && curl -s http://localhost:8000/health | python -m json.tool)",
+      "Bash(source venv/bin/activate && python main.py)",
+      "Bash(sleep 3 && curl -s http://localhost:8000/health)",
+      "Bash(cd backend:*)",
+      "Bash(curl -s http://localhost:8000/health)"
+    ]
+  }
+}

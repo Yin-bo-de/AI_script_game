@@ -1,0 +1,171 @@
+{
+  "game_id": "red_herring_canary",
+  "title": "红鲱鱼与金丝雀",
+  "duration_minutes": 30,
+  "core_truth": "管家格雷为十年前被主人害死的妹妹玛莉·刘易斯复仇",
+  "background": "1925年英格兰黑橡树庄园。十年前，庄园司机刘易斯死于一场'意外'，他的妹妹玛莉（管家的妹妹）三个月后离开庄园。三年后老亨利频繁提起'十年前的事'，昨晚被杀。",
+  "ending_timeout": "管家销毁证据并逃脱，案件成为悬案",
+  "ending_success": "管家被揭露真相，正义得到伸张",
+
+  "players": [
+    {
+      "id": "A",
+      "name": "托马斯·布莱克",
+      "role": "侄子",
+      "background": "老亨利的侄子，从小在庄园长大，是可能的遗产继承人。",
+      "secret": "欠了一大笔赌债，急需遗产，昨晚和死者争吵过",
+      "initial_location": "书房"
+    },
+    {
+      "id": "B",
+      "name": "理查德·斯特林",
+      "role": "律师",
+      "background": "伦敦来的律师，老亨利二十年的老朋友兼法律顾问。",
+      "secret": "知道十年前司机的死有些蹊跷，当时帮老亨利处理了后续",
+      "initial_location": "书房"
+    },
+    {
+      "id": "C",
+      "name": "艾米丽·克拉克",
+      "role": "女仆",
+      "background": "来庄园工作两年，负责打扫书房和老亨利的卧室。",
+      "secret": "两年前见过玛莉·刘易斯，管家给了她钱让她离开",
+      "initial_location": "书房"
+    }
+  ],
+
+  "npcs": [
+    {
+      "id": "butler",
+      "name": "管家格雷",
+      "personality": "表面冷静克制，内心焦虑不安",
+      "knowledge": "全部真相（他是凶手），但永远不会承认",
+      "speaking_style": "礼貌但疏离，用词正式，回避敏感话题",
+      "response_strategies": {
+        "blood_stain": "可能是做饭时不小心碰到的",
+        "mary": "我不认识这个人",
+        "last_night_whereabouts": "我在自己房间睡觉，没有人证明"
+      }
+    },
+    {
+      "id": "old_servant",
+      "name": "老仆人",
+      "personality": "话多，念旧，对庄园的事了如指掌",
+      "knowledge": "十年前的事、玛莉的存在、管家和玛莉的关系",
+      "speaking_style": "絮絮叨叨，喜欢回忆过去",
+      "response_strategies": {
+        "default": "会回忆往事，但需要玩家问对问题"
+      }
+    }
+  ],
+
+  "clues": [
+    {
+      "id": "D1",
+      "type": "direct",
+      "content": "管家袖口有新鲜血迹",
+      "description": "你在管家的衣柜深处发现一件外套，袖口处有一小块深色的污渍，像是干涸的血迹。位置很隐蔽，如果不是仔细翻找，根本不会注意到。",
+      "location": "管家房间",
+      "discovery_method": "search"
+    },
+    {
+      "id": "D2",
+      "type": "direct",
+      "content": "死者手里攥着一枚女式耳环，但不是女仆的",
+      "description": "你从尸体紧握的拳头里，取出一枚银质耳环。款式很旧，像是十年前的式样，边缘已经有些发黑。",
+      "location": "书房",
+      "discovery_method": "examine_body",
+      "split_into": ["D2_A", "D2_B", "D2_C"]
+    },
+    {
+      "id": "D3",
+      "type": "direct",
+      "content": "管家房间藏着十年前一个女孩的死亡证明",
+      "description": "你在管家床底的暗格里找到一份泛黄的死亡证明，上面写着刘易斯·玛丽亚，死因：意外坠落。日期是十年前的同一天。",
+      "location": "管家房间",
+      "discovery_method": "search_secret"
+    },
+    {
+      "id": "I1",
+      "type": "indirect",
+      "content": "十年前司机死于意外，妹妹是玛莉",
+      "description": "老仆人叹了口气：'刘易斯家那姑娘啊……十年前她哥哥死后，她就再也没笑过。后来她走了，说是去伦敦，可谁知道呢。'",
+      "location": "客厅",
+      "discovery_method": "npc_conversation",
+      "npc_required": "old_servant"
+    },
+    {
+      "id": "I2",
+      "type": "indirect",
+      "content": "管家昨晚不在自己房间",
+      "description": "你敲了敲门，无人应答。从门缝看进去，房间里空无一人。老仆人说：'管家昨晚一直不在房间里，不知道去哪了。'",
+      "location": "管家房间",
+      "discovery_method": "knock_door"
+    },
+    {
+      "id": "I3",
+      "type": "indirect",
+      "content": "死者最近频繁提起十年前的事，很焦虑",
+      "description": "你翻开老亨利的日记，最新一页写着：'他又提起十年前的事了。我以为那些事早就过去了，可他说不能让脏钱留给后人。他是不是知道了什么？'日期是三天前。",
+      "location": "书房",
+      "discovery_method": "read_diary"
+    }
+  ],
+
+  "split_clues": [
+    {
+      "id": "D2",
+      "pieces": [
+        {
+          "piece_id": "D2_A",
+          "content": "你发现耳环是银质的，款式比较旧，像是十年前的样式",
+          "holder": "player_A"
+        },
+        {
+          "piece_id": "D2_B",
+          "content": "你注意到耳环内侧刻着两个字母：M.L.",
+          "holder": "player_B"
+        },
+        {
+          "piece_id": "D2_C",
+          "content": "管家曾经无意中提过，他妹妹叫玛莉·刘易斯，英文缩写是M.L.",
+          "holder": "player_C",
+          "requires": "player_C曾和管家聊过私事"
+        }
+      ]
+    }
+  ],
+
+  "locations": [
+    {
+      "id": "study",
+      "name": "书房",
+      "base_description": "你推开书房厚重的橡木门。壁炉里的火已经熄灭，只剩下灰烬的余温。老亨利还趴在书桌上，保持着被发现时的姿势。窗外是阴沉的天空，雨滴顺着玻璃滑落。空气里有一股淡淡的墨水和雪茄混合的气味。",
+      "available_actions": ["examine_body", "search_desk", "read_diary", "look_around"]
+    },
+    {
+      "id": "hallway",
+      "name": "走廊",
+      "base_description": "走廊里光线昏暗，两侧挂满了祖先的画像。地毯吸走了脚步声，让整个空间显得格外安静。远处偶尔传来厨房传来的切菜声。",
+      "available_actions": ["walk_to", "listen", "knock_door"]
+    },
+    {
+      "id": "butler_room",
+      "name": "管家房间",
+      "base_description": "管家的房间整洁得令人不安。床铺平整，衣柜里衣服按颜色排列。唯一的异样是空气中弥漫着一股淡淡的焦虑感。",
+      "available_actions": ["search", "search_secret", "knock_door"]
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "base_description": "厨房里弥漫着烤面包和咖啡的香气。老仆人正在忙碌，听到脚步声，他抬头看了你一眼。",
+      "available_actions": ["talk_to_servant", "observe"]
+    },
+    {
+      "id": "living_room",
+      "name": "客厅",
+      "base_description": "客厅的壁炉还在燃烧，温暖的光芒映照在老旧的家具上。管家格雷站在窗前，背影看起来有些紧绷。",
+      "available_actions": ["talk_to_butler", "observe"]
+    }
+  ]
+}
